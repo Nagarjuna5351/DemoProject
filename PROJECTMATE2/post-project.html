@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Project - ProjectMate</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-users"></i>
+                <span>ProjectMate</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="post-project.html" class="nav-link">Post Project</a></li>
+                <li><a href="register.html" class="nav-link">Register</a></li>
+                <li id="logoutBtn" class="nav-link" style="cursor: pointer; display: none;">Logout</li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Posting Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Post a New Project</h1>
+                <p class="dashboard-subtitle">Create a project and find the perfect teammates</p>
+            </div>
+
+            <div class="form-container">
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label for="title" class="form-label">Project Title *</label>
+                        <input type="text" id="title" name="title" class="form-input" placeholder="Enter your project title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description" class="form-label">Project Description *</label>
+                        <textarea id="description" name="description" class="form-textarea" placeholder="Describe your project, goals, and what you're looking for in teammates..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="domain" class="form-label">Project Domain *</label>
+                        <select id="domain" name="domain" class="form-select" required>
+                            <option value="">Select the project domain</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamSize" class="form-label">Team Size *</label>
+                        <select id="teamSize" name="teamSize" class="form-select" required>
+                            <option value="">Select team size</option>
+                            <option value="2">2 members</option>
+                            <option value="3">3 members</option>
+                            <option value="4">4 members</option>
+                            <option value="5">5 members</option>
+                            <option value="6">6+ members</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Required Skills *</label>
+                        <p class="mb-2">Select the skills needed for your project:</p>
+                        <div class="skills-container">
+                            <!-- Skills will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Post Project
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <p><a href="dashboard.html">← Back to Dashboard</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-users"></i>
+                        <span>ProjectMate</span>
+                    </div>
+                    <p>Connecting talented individuals to build amazing projects together.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="post-project.html">Post Project</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Domains</h3>
+                    <ul>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">AI & Machine Learning</a></li>
+                        <li><a href="#">Mobile Development</a></li>
+                        <li><a href="#">Blockchain</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ProjectMate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Additional project posting functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show/hide logout button based on user login status
+            const logoutBtn = document.getElementById('logoutBtn');
+            const currentUser = localStorage.getItem('projectMate_currentUser');
+            
+            if (currentUser) {
+                logoutBtn.style.display = 'block';
+                logoutBtn.addEventListener('click', function() {
+                    localStorage.removeItem('projectMate_currentUser');
+                    window.location.reload();
+                });
+            }
+        });
+    </script>
+</body>
+</html> 
